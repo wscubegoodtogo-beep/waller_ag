@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora | Premium Wallpapers</title>
+    <meta name="description" content="Discover and download high-resolution HD wallpapers for desktop and mobile curated from Pexels.">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b0d17">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="glass-header">
+        <div class="logo">
+            <h1>Aurora</h1>
+        </div>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search majestic wallpapers..." aria-label="Search wallpapers">
+            <button id="searchBtn" aria-label="Search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+        </div>
+        <div class="controls">
+            <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero glass-panel">
+            <h2>Discover Exquisite Backgrounds</h2>
+            <p>Elevate your screen with our curated collection of high-resolution wallpapers.</p>
+            
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-orientation="">All</button>
+                <button class="filter-btn" data-orientation="landscape">Desktop</button>
+                <button class="filter-btn" data-orientation="portrait">Mobile</button>
+            </div>
+            <div class="category-pills" id="categoryPills">
+                <span class="pill" data-query="Abstract">Abstract</span>
+                <span class="pill" data-query="Nature">Nature</span>
+                <span class="pill" data-query="Cyberpunk">Cyberpunk</span>
+                <span class="pill" data-query="Minimalist">Minimalist</span>
+                <span class="pill" data-query="Space">Space</span>
+            </div>
+        </section>
+
+        <section class="gallery-container">
+            <div id="loading" class="loading-spinner hidden">
+                <div class="spinner"></div>
+            </div>
+            <div class="masonry-grid" id="imageGrid">
+                <!-- Wallpapers will be injected here -->
+            </div>
+            <div class="load-more-container">
+                <button id="loadMoreBtn" class="primary-btn hidden">Load More</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for High Res Preview & Download -->
+    <div id="lightboxModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content glass-panel">
+            <button id="closeModal" class="close-btn" aria-label="Close Modal">&times;</button>
+            <div class="modal-image-wrapper">
+                <img id="modalImage" src="" alt="High resolution preview">
+                <div id="modalLoading" class="modal-loading spinner"></div>
+            </div>
+            <div class="modal-info">
+                <p class="photographer">Photo by <span id="modalAuthor"></span></p>
+                <a id="downloadBtn" href="#" class="primary-btn download-btn" download target="_blank">Download High-Res</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
